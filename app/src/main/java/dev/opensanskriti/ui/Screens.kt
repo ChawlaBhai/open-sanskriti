@@ -60,13 +60,13 @@ private val pad = PaddingValues(16.dp, 4.dp, 16.dp, 150.dp)
         if (g != null) item { Column(Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Card).padding(18.dp)) {
             if (g.mantra.isNotEmpty()) { Text(g.mantra, style = verse(27, c, 700)); Spacer(Modifier.height(10.dp)) }
             T(t(g.about, g.aboutEn), 19, Fg, lh = 1.45f)
-            val day = Library.today(); if (day.god == id && !Store.english) { T("आज ${weekday(LocalDate.now())}", 18, c, 700, Modifier.padding(top = 12.dp)); T(day.why, 18, Fg, lh = 1.45f); if (day.offer.isNotEmpty()) T("चढ़ाएँ: ${day.offer}", 18, Fg, m = Modifier.padding(top = 4.dp), lh = 1.45f) }
+            val day = Library.today(); if (day.god == id && !Store.english) { T("आज ${weekday(now())}", 18, c, 700, Modifier.padding(top = 12.dp)); T(day.why, 18, Fg, lh = 1.45f); if (day.offer.isNotEmpty()) T("चढ़ाएँ: ${day.offer}", 18, Fg, m = Modifier.padding(top = 4.dp), lh = 1.45f) }
             for ((a, b) in listOf(t("भोग", "Bhog") to g.bhog, t("फूल", "Flower") to g.flower, t("वाहन", "Vahan") to g.vahan)) if (b.isNotEmpty()) Row(Modifier.padding(top = 8.dp)) { T(a, 18, c, 700, Modifier.width(76.dp)); T(b, 18, Fg, m = Modifier.weight(1f)) }
         } }
         for (k in SHELVES) { val x = all.filter { k.has(it) }; if (x.isEmpty()) continue; item { Head(k.name) }; items(x, { it.id }) { y -> TextRow(y, god = y.god != id) { Nav.go("text/${y.id}") } } }
     } }
 
-@Composable fun Calendar() { val now = LocalDate.now(); var w by rememberSaveable { mutableStateOf("") }
+@Composable fun Calendar() { val now = now(); var w by rememberSaveable { mutableStateOf("") }
     val all = remember(now, Store.english) { comingDays(now) }
     val list = all.filter { when (w) { "" -> true; "fest" -> it.festival; else -> !it.festival } }.take(120)
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = pad) {
@@ -78,7 +78,7 @@ private val pad = PaddingValues(16.dp, 4.dp, 16.dp, 150.dp)
                 Column(Modifier.width(66.dp), horizontalAlignment = Alignment.CenterHorizontally) { T("${x.date.dayOfMonth}", 30, Color(look(x.god).color), 800, lh = 1f); T(weekday(x.date).removeSuffix("वार").take(if (Store.english) 3 else 9), 15, Mut, 600, lines = 1) }
                 Column(Modifier.weight(1f).padding(horizontal = 12.dp)) { T(x.name, 20, Fg, 600, lines = 2, lh = 1.25f); T(inDays(x.date, now), 16, Mut) }; Sym(look(x.god).sym, 46.dp) } } }
     } }
-@Composable fun FestivalPage(id: String) { val f = Library.festivals.firstOrNull { id in it.ids } ?: return; val g = f.gods.firstOrNull() ?: "all"; val l = look(g); val d = remember(id) { Library.plan(LocalDate.now()); f.next(LocalDate.now()) }
+@Composable fun FestivalPage(id: String) { val f = Library.festivals.firstOrNull { id in it.ids } ?: return; val g = f.gods.firstOrNull() ?: "all"; val l = look(g); val d = remember(id) { Library.plan(now()); f.next(now()) }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = pad) {
         item { Banner(t(f.name, f.nameEn), d?.let { dateLine(it) + " · " + inDays(it) }.orEmpty(), l.color, l.sym) }
         item { T(t(f.about, f.aboutEn), 21, Fg, m = Modifier.padding(4.dp, 18.dp), lh = 1.5f) }
@@ -114,7 +114,7 @@ private val pad = PaddingValues(16.dp, 4.dp, 16.dp, 150.dp)
             else items(hits, { it.t.id }) { h -> TextRow(h.t, h.line) { Nav.go("text/${h.t.id}") } } }
     } }
 
-@Composable fun Jaap() { val c = LocalContext.current; val all = remember { (Library.texts.filter { it.jaap > 0 } + Library.texts.filter { it.kind == "mantra" && it.length < 160 }).distinctBy { it.id } }; val x = Library.get(Store.mantra) ?: Today(LocalDate.now()).mantra?.takeIf { it.length < 160 } ?: all.firstOrNull(); var pick by rememberSaveable { mutableStateOf(false) }
+@Composable fun Jaap() { val c = LocalContext.current; val all = remember { (Library.texts.filter { it.jaap > 0 } + Library.texts.filter { it.kind == "mantra" && it.length < 160 }).distinctBy { it.id } }; val x = Library.get(Store.mantra) ?: Today(now()).mantra?.takeIf { it.length < 160 } ?: all.firstOrNull(); var pick by rememberSaveable { mutableStateOf(false) }
     if (pick) return LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = pad) { item { Top(t("मंत्र चुनें", "Choose a mantra"), { pick = false }) }; items(all, { it.id }) { y -> TextRow(y, y.about.takeIf { it.isNotEmpty() && !Store.english }) { Store.mantra(y.id); pick = false } } }
     val l = look(x?.god ?: "all"); val k = Color(l.color); val lines = x?.let { Library.sections(c, it.id).firstOrNull()?.lines }.orEmpty().joinToString("\n").ifEmpty { "ॐ" }
     Column(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {

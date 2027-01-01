@@ -23,7 +23,7 @@ class WidgetShotTest {
     @OptIn(ExperimentalGlanceApi::class) @Test fun widgets() {
         val a = Robolectric.buildActivity(android.app.Activity::class.java).setup().get(); Store.init(a); Library.load(a)
         Library.texts.filter { it.rank == 1 && it.length > 200 }.take(4).forEach { if (it.id !in Store.path) Store.path(it.id) }; Store.path.firstOrNull()?.let { Store.tick(it, true) }; repeat(67) { Store.bead() }
-        val out = File(System.getProperty("shots") ?: "build/shots", "../wshots").apply { mkdirs() }
+        val out = File(System.getProperty("shots") ?: "build/shots", "../wshots").canonicalFile.apply { mkdirs() }
         val four = 364.dp; val two = 176.dp
         for ((n, w, s) in listOf(Triple("today", TodayWidget(), DpSize(four, 270.dp)), Triple("today-s", TodayWidget(), DpSize(four, 176.dp)), Triple("all", AllWidget(), DpSize(four, 470.dp)), Triple("path", PathWidget(), DpSize(four, 270.dp)), Triple("one", OneWidget(), DpSize(two, 176.dp)), Triple("shloka", ShlokaWidget(), DpSize(four, 200.dp)), Triple("jaap", JaapWidget(), DpSize(two, 176.dp)), Triple("festival", FestivalWidget(), DpSize(two, 176.dp)), Triple("gods", GodsWidget(), DpSize(four, 176.dp)), Triple("date", DateWidget(), DpSize(four, 76.dp)))) {
             val rv = runBlocking { w.compose(a, size = s) }; val dn = a.resources.displayMetrics.density; val W = (s.width.value * dn).toInt(); val H = (s.height.value * dn).toInt()

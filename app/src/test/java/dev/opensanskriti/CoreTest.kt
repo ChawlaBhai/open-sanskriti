@@ -60,4 +60,11 @@ class CoreTest {
         val c = org.robolectric.RuntimeEnvironment.getApplication(); val p = c.packageManager.getPackageInfo(c.packageName, android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty()
         assertFalse(android.Manifest.permission.INTERNET in p)
     }
+    /** alarms are set again after a restart, and an intent nobody knows does nothing */
+    @Test fun reminders() {
+        val c = org.robolectric.RuntimeEnvironment.getApplication(); val alarms = org.robolectric.Shadows.shadowOf(c.getSystemService(android.app.AlarmManager::class.java))
+        fun send(action: String) { c.sendBroadcast(android.content.Intent(c, RemindReceiver::class.java).setAction(action)); org.robolectric.shadows.ShadowLooper.idleMainLooper(); var n = 0; while (alarms.scheduledAlarms.isEmpty() && n++ < 20) Thread.sleep(50) }
+        send("someone.else.ANYTHING"); assertTrue(alarms.scheduledAlarms.isEmpty())
+        send(android.content.Intent.ACTION_BOOT_COMPLETED); assertFalse(alarms.scheduledAlarms.isEmpty())
+    }
 }

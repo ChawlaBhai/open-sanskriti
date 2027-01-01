@@ -1,6 +1,7 @@
 package dev.opensanskriti.data
 
 import android.content.Context
+import dev.opensanskriti.now
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -114,7 +115,7 @@ object Library {
     @Synchronized fun sections(c: Context, id: String): List<Section> = open.getOrPut(id) { runCatching { JSONArray(read(c, "t/$id.json")).map(::Section) }.getOrDefault(emptyList()) }
     fun of(god: String, kind: String? = null) = texts.filter { (kind == null || it.kind == kind) && it.god == god } + texts.filter { (kind == null || it.kind == kind) && god in it.also && it.god != god }
     fun best(god: String, vararg kinds: String): TextMeta? { for (k in kinds) texts.firstOrNull { it.kind == k && it.god == god }?.let { return it }; return null }
-    fun today(d: LocalDate = LocalDate.now()) = days[d.dayOfWeek.value % 7]
+    fun today(d: LocalDate = now()) = days[d.dayOfWeek.value % 7]
     class Hit(val t: TextMeta, val line: String?)
     fun search(c: Context, q: String): List<Hit> {
         val k = Translit.key(q); if (k.isEmpty()) return emptyList(); val w = k.split(' ')

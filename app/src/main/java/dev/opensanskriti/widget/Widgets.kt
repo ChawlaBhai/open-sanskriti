@@ -46,7 +46,7 @@ private fun open(c: Context, to: String): Action = actionStartActivity(MainActiv
 
 abstract class Base : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
-    override suspend fun provideGlance(context: Context, id: GlanceId) { withContext(Dispatchers.Default) { Store.init(context); Library.load(context) }; provideContent { Store.rollover(); Body(LocalContext.current, Today(LocalDate.now())) } }
+    override suspend fun provideGlance(context: Context, id: GlanceId) { withContext(Dispatchers.Default) { Store.init(context); Library.load(context) }; provideContent { Store.rollover(); Body(LocalContext.current, Today(now())) } }
     @Composable abstract fun Body(c: Context, d: Today)
 }
 @Composable private fun Pill(c: Context, x: TextMeta, color: Int, m: GlanceModifier = GlanceModifier) = Row(m.background(k(INK)).cornerRadius(20.dp).clickable(open(c, "text/${x.id}")).padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) { Column(GlanceModifier.defaultWeight()) { W(kindWord(x.kind), 13, color, true); W(x.name, 17, FG, true) }; W("›", 24, color, true) }

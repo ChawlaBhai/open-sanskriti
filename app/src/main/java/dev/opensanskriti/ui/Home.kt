@@ -40,7 +40,7 @@ private val TABS = setOf("home", "gods", "calendar", "mine")
 }
 
 @Composable fun NavPill(m: Modifier = Modifier) {
-    val today = remember(LocalDate.now()) { Today(LocalDate.now()) }
+    val today = remember(now()) { Today(now()) }
     Box(m.fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent, Bg.copy(alpha = .94f)))).navigationBarsPadding().padding(start = 14.dp, end = 14.dp, top = 26.dp, bottom = 10.dp)) {
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(38.dp)).background(Color(0xFF2B2830)).border(1.dp, Color(0x1FFFFFFF), RoundedCornerShape(38.dp)).padding(6.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
             Tab(Icons.Rounded.Home, t("घर", "Home"), "home"); Tab(Icons.Rounded.GridView, t("संग्रह", "Library"), "gods")
@@ -66,7 +66,7 @@ private val TABS = setOf("home", "gods", "calendar", "mine")
 }
 
 @Composable fun Home() {
-    val d = Today(LocalDate.now()); val c = Color(d.look.color)
+    val d = Today(now()); val c = Color(d.look.color)
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = PaddingValues(16.dp, 8.dp, 16.dp, 150.dp)) {
         item { Row(verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f).padding(start = 4.dp)) { T(dateLine(d.date), 25, Fg, 700, lines = 2, lh = 1.15f); T(tithiLine(d.date), 18, Saffron, 600) }; Round(Icons.Rounded.Settings, t("सेटिंग", "Settings"), Card) { Nav.go("settings") } } }
         item { Row(Modifier.padding(top = 14.dp).fillMaxWidth().height(62.dp).tap(t("खोजें", "Search")) { Nav.go("search") }.clip(CircleShape).background(Card).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Rounded.Search, null, Modifier.size(28.dp), tint = Saffron); T(t("आरती, चालीसा या भगवान का नाम", "Aarti, chalisa or a god's name"), 18, Mut, m = Modifier.padding(start = 12.dp), lines = 1) } }

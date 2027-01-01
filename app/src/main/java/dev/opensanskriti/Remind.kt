@@ -20,7 +20,7 @@ object Remind {
     }
     fun notify(c: Context, evening: Boolean) {
         if (Build.VERSION.SDK_INT >= 33 && c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
-        Library.load(c); val d = Today(LocalDate.now()); val nm = c.getSystemService(NotificationManager::class.java)
+        Library.load(c); val d = Today(now()); val nm = c.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel("path", t("पाठ की याद", "Prayer reminders"), NotificationManager.IMPORTANCE_DEFAULT))
         val x = if (evening) d.aarti ?: d.chalisa else Store.path.firstNotNullOfOrNull { Library.get(it) } ?: d.chalisa ?: d.aarti
         val open = PendingIntent.getActivity(c, if (evening) 11 else 10, MainActivity.link(c, if (x != null) "text/${x.id}" else "home"), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
@@ -28,8 +28,12 @@ object Remind {
     }
 }
 class RemindReceiver : BroadcastReceiver() {
+    /** the phone restarted, the app was updated, or the clock changed: the alarms have to be set again */
+    private val again = setOf(Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED)
     override fun onReceive(c: Context, i: Intent) {
+        val what = i.action ?: return; val ours = what in listOf("MORNING", "EVENING", "NEWDAY").map { "dev.opensanskriti.$it" }
+        if (!ours && what !in again) return
         Store.init(c); val pending = goAsync()
-        Thread { try { when (i.action) { "dev.opensanskriti.MORNING" -> Remind.notify(c, false); "dev.opensanskriti.EVENING" -> Remind.notify(c, true) }; Remind.schedule(c); Widgets.refreshNow(c) } finally { pending.finish() } }.start()
+        Thread { try { when (what) { "dev.opensanskriti.MORNING" -> Remind.notify(c, false); "dev.opensanskriti.EVENING" -> Remind.notify(c, true) }; Remind.schedule(c); Widgets.refreshNow(c) } finally { pending.finish() } }.start()
     }
 }

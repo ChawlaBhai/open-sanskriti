@@ -48,7 +48,7 @@ fun tithiLine(d: LocalDate): String {
     val m = (if (p.adhik) t("अधिक ", "Adhik ") else "") + t(Panchang.MONTH[p.month], Panchang.MONTH_EN[p.month])
     return if (p.tithi == 15 || p.tithi == 30) "$m $n" else "$m ${if (p.shukla) t("शुक्ल", "Shukla") else t("कृष्ण", "Krishna")} $n"
 }
-fun inDays(d: LocalDate, from: LocalDate = LocalDate.now()): String = when (val n = ChronoUnit.DAYS.between(from, d).toInt()) { 0 -> t("आज", "Today"); 1 -> t("कल", "Tomorrow"); else -> t("$n दिन बाद", "in $n days") }
+fun inDays(d: LocalDate, from: LocalDate = now()): String = when (val n = ChronoUnit.DAYS.between(from, d).toInt()) { 0 -> t("आज", "Today"); 1 -> t("कल", "Tomorrow"); else -> t("$n दिन बाद", "in $n days") }
 fun clock(min: Int): String { val h = min / 60; val m = min % 60; val s = "%d:%02d".format(if (h % 12 == 0) 12 else h % 12, m); return when { h < 4 -> t("रात $s", "$s am"); h < 12 -> t("सुबह $s", "$s am"); h < 16 -> t("दोपहर $s", "$s pm"); h < 19 -> t("शाम $s", "$s pm"); else -> t("रात $s", "$s pm") } }
 
 private val BIG = setOf("mahashivratri", "holi", "holika-dahan", "ram-navami", "hanuman-jayanti", "janmashtami", "ganesh-chaturthi", "chaitra-navratri", "sharad-navratri", "durga-ashtami", "maha-navami", "dussehra", "dhanteras", "diwali", "govardhan-puja", "vasant-panchami", "guru-purnima", "chhath-puja", "raksha-bandhan", "makar-sankranti")

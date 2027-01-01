@@ -35,7 +35,7 @@ object Store {
     }
     /** ticks and mala count start again every morning */
     fun rollover() {
-        val t = LocalDate.now().toString(); if (t == day) return; day = t
+        val t = now().toString(); if (t == day) return; day = t
         if (p.getString("day", "") != t) p.edit().putString("day", t).putString("done", "").putInt("malas", 0).putInt("jaap", 0).apply()
         done = list("done").toSet(); malas = p.getInt("malas", 0); jaap = p.getInt("jaap", 0)
     }
@@ -59,4 +59,7 @@ object Store {
     fun place(id: String) = p.getInt("at_$id", 0)
     fun place(id: String, section: Int) = put { if (section <= 0) remove("at_$id") else putInt("at_$id", section) }
 }
+/** today. Tests and the picture script set the clock to another day */
+var clock: java.time.Clock = java.time.Clock.systemDefaultZone()
+fun now(): LocalDate = LocalDate.now(clock)
 fun t(hi: String, en: String) = if (Store.english) en else hi
