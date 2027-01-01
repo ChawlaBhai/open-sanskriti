@@ -21,7 +21,7 @@ android {
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
-    testOptions { unitTests.isIncludeAndroidResources = true; unitTests.all { it.maxHeapSize = "2g"; it.systemProperty("robolectric.graphicsMode", "NATIVE"); it.systemProperty("shots", rootProject.file("build/shots").path) } }
+    testOptions { unitTests.isIncludeAndroidResources = true; unitTests.all { it.maxHeapSize = "2g"; it.systemProperty("robolectric.graphicsMode", "NATIVE"); it.systemProperty("shots", rootProject.file("build/shots").path); if (project.hasProperty("media")) it.systemProperty("media", rootProject.file("build/media").path) } }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
 /* data/ -> assets */
