@@ -1,0 +1,25 @@
+Licence of the data in this folder
+
+The code of this project is under Apache-2.0 (../LICENSE). The data is not code and has its own terms. Every text file says in its "rights" field which group it belongs to.
+
+1. Old texts: "public-domain" and "public-domain-collated"
+
+   The words of the texts themselves (the "lines" of each section) are old and free for everyone: traditional Sanskrit texts, and songs by poets who died long ago. We claim no right in them.
+
+   "public-domain": at least one source is a printed book that was scanned, Wikisource, or a dataset given to the public domain.
+   "public-domain-collated": two or more websites that print the same old text were compared.
+
+   The source of each text is in its "sources" field, and differences between sources are in "notes".
+
+2. Our own words: "own-words", and everything in lists/
+
+   These are under the Creative Commons Attribution 4.0 International licence (LICENSE-CC-BY-4.0.txt), copyright 2027 ChawlaBhai:
+   - the vrat stories (kind "katha") and the steps of the pujas (kind "puja"), which retell old stories and customs. The mantras and verses inside them are old texts as in group 1
+   - in all files except those in odbl/: meanings, descriptions, titles in English, notes and tags
+   - the files in lists/
+
+   To give credit, write: "Texts from Open Sanskriti by ChawlaBhai, CC BY 4.0".
+
+3. DharmicData: "odbl"
+
+   The files in odbl/ were made from DharmicData by Bhavy Khatri (https://github.com/bhavykhatri/DharmicData) and compared with other copies. They are under the Open Database License 1.0 (odbl/LICENSE). If you share a changed version of this database, it has to stay under the same licence, and the credit has to stay with it. The app shows the credit under Settings.

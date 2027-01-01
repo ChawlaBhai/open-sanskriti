@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the test build sits next to the real app: its name says which one it is -->
+    <string name="app_name">ओपन संस्कृति जाँच</string>
+</resources>

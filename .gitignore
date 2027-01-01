@@ -1,0 +1,14 @@
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+.kotlin/
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+# written by tools/build.py at every build
+app/src/main/assets/

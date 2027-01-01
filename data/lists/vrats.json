@@ -1,0 +1,132 @@
+{
+ "ekadashi": {
+  "चैत्र कृष्ण": {
+   "name": "पापमोचनी एकादशी",
+   "katha": "ekadashi-papmochani-katha"
+  },
+  "चैत्र शुक्ल": {
+   "name": "कामदा एकादशी",
+   "katha": "ekadashi-kamada-katha"
+  },
+  "वैशाख कृष्ण": {
+   "name": "वरुथिनी एकादशी",
+   "katha": "ekadashi-varuthini-katha"
+  },
+  "वैशाख शुक्ल": {
+   "name": "मोहिनी एकादशी",
+   "katha": "ekadashi-mohini-katha"
+  },
+  "ज्येष्ठ कृष्ण": {
+   "name": "अपरा एकादशी",
+   "katha": "ekadashi-apara-katha"
+  },
+  "ज्येष्ठ शुक्ल": {
+   "name": "निर्जला एकादशी",
+   "katha": "ekadashi-nirjala-katha"
+  },
+  "आषाढ़ कृष्ण": {
+   "name": "योगिनी एकादशी",
+   "katha": "ekadashi-yogini-katha"
+  },
+  "आषाढ़ शुक्ल": {
+   "name": "देवशयनी एकादशी",
+   "katha": "ekadashi-devshayani-katha"
+  },
+  "श्रावण कृष्ण": {
+   "name": "कामिका एकादशी",
+   "katha": "ekadashi-kamika-katha"
+  },
+  "श्रावण शुक्ल": {
+   "name": "श्रावण पुत्रदा एकादशी",
+   "katha": "ekadashi-shravana-putrada-katha"
+  },
+  "भाद्रपद कृष्ण": {
+   "name": "अजा एकादशी",
+   "katha": "ekadashi-aja-katha"
+  },
+  "भाद्रपद शुक्ल": {
+   "name": "परिवर्तिनी (पार्श्व) एकादशी",
+   "katha": "ekadashi-parivartini-katha"
+  },
+  "आश्विन कृष्ण": {
+   "name": "इंदिरा एकादशी",
+   "katha": "ekadashi-indira-katha"
+  },
+  "आश्विन शुक्ल": {
+   "name": "पापांकुशा एकादशी",
+   "katha": "ekadashi-papankusha-katha"
+  },
+  "कार्तिक कृष्ण": {
+   "name": "रमा एकादशी",
+   "katha": "ekadashi-rama-katha"
+  },
+  "कार्तिक शुक्ल": {
+   "name": "देवउठनी एकादशी",
+   "katha": "ekadashi-devutthana-katha"
+  },
+  "मार्गशीर्ष कृष्ण": {
+   "name": "उत्पन्ना एकादशी",
+   "katha": "ekadashi-utpanna-katha"
+  },
+  "मार्गशीर्ष शुक्ल": {
+   "name": "मोक्षदा एकादशी",
+   "katha": "ekadashi-mokshada-katha"
+  },
+  "पौष कृष्ण": {
+   "name": "सफला एकादशी",
+   "katha": "ekadashi-saphala-katha"
+  },
+  "पौष शुक्ल": {
+   "name": "पौष पुत्रदा एकादशी",
+   "katha": "ekadashi-pausha-putrada-katha"
+  },
+  "माघ कृष्ण": {
+   "name": "षटतिला एकादशी",
+   "katha": "ekadashi-shattila-katha"
+  },
+  "माघ शुक्ल": {
+   "name": "जया एकादशी",
+   "katha": "ekadashi-jaya-katha"
+  },
+  "फाल्गुन कृष्ण": {
+   "name": "विजया एकादशी",
+   "katha": "ekadashi-vijaya-katha"
+  },
+  "फाल्गुन शुक्ल": {
+   "name": "आमलकी एकादशी",
+   "katha": "ekadashi-amalaki-katha"
+  },
+  "अधिक कृष्ण": {
+   "name": "परमा एकादशी",
+   "katha": "ekadashi-parama-katha"
+  },
+  "अधिक शुक्ल": {
+   "name": "पद्मिनी एकादशी",
+   "katha": "ekadashi-padmini-katha"
+  }
+ },
+ "sankashti": {
+  "चैत्र": "भालचन्द्र संकष्टी",
+  "वैशाख": "विकट संकष्टी",
+  "ज्येष्ठ": "एकदन्त संकष्टी",
+  "आषाढ़": "कृष्णपिङ्गल संकष्टी",
+  "श्रावण": "गजानन संकष्टी",
+  "भाद्रपद": "हेरम्ब संकष्टी",
+  "आश्विन": "विघ्नराज संकष्टी",
+  "कार्तिक": "वक्रतुण्ड संकष्टी",
+  "मार्गशीर्ष": "गणाधिप संकष्टी",
+  "पौष": "अखुरथ संकष्टी",
+  "माघ": "लम्बोदर संकष्टी",
+  "फाल्गुन": "द्विजप्रिय संकष्टी",
+  "अधिक": "विभुवन संकष्टी"
+ },
+ "pradosh": [
+  "सोम प्रदोष",
+  "भौम प्रदोष",
+  "बुध प्रदोष",
+  "गुरु प्रदोष",
+  "शुक्र प्रदोष",
+  "शनि प्रदोष",
+  "रवि प्रदोष"
+ ]
+}
