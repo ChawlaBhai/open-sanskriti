@@ -1,0 +1,15 @@
+name: An idea
+description: Something the app could do, or a text it should have
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help, and whom
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: For a new text, where it can be found and how old it is
+      description: Only texts that are free to share can go in. data/README.md has the rules.

@@ -1,0 +1,24 @@
+name: A wrong word in a text
+description: A word, a line or a meaning that is not right
+labels: [text]
+body:
+  - type: input
+    id: text
+    attributes:
+      label: Which text
+      description: Its name in the app, or its file in data/texts
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: The line as it is now, and as it should be
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: The book or page you compared it with
+      description: With the page number or the address. Nothing is changed from memory.
+    validations:
+      required: true

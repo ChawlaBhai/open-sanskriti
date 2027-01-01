@@ -20,3 +20,5 @@ The symbols in `res/drawable-nodpi` were made for this app in Blender; `art/symb
 | Kotlin | Apache-2.0 |
 | JUnit 4 (tests only) | EPL-1.0 |
 | Robolectric (tests only) | MIT |
+
+The Code of Conduct is the [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/), under CC BY 4.0.
